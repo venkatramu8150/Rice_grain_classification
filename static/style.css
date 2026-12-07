@@ -1,0 +1,364 @@
+/* =========================================================
+   Rice Classifier — International Typographic Style (Swiss)
+   Palette:  paper #FFFFFF · ink #121212 · red #E4002B
+             gray #6E6E68 · rule #E2E2DD · heavy #121212
+   Type:     Archivo (display) · Inter (body) · Space Mono (data)
+   ========================================================= */
+
+:root {
+    --paper: #ffffff;
+    --ink: #121212;
+    --gray: #6e6e68;
+    --rule: #e2e2dd;
+    --red: #e4002b;
+
+    --space: 8px;
+    --maxw: 720px;
+
+    --font-display: 'Archivo', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'Space Mono', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.5;
+    padding: calc(var(--space) * 5) var(--space) calc(var(--space) * 8);
+    -webkit-font-smoothing: antialiased;
+}
+
+.sheet {
+    max-width: var(--maxw);
+    margin: 0 auto;
+}
+
+/* ---------- Shared utility type ---------- */
+.mono {
+    font-family: var(--font-mono);
+    font-weight: 400;
+    letter-spacing: 0.02em;
+}
+
+.eyebrow {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--gray);
+}
+
+/* ---------- Masthead ---------- */
+.masthead-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-bottom: calc(var(--space) * 1.5);
+    border-bottom: 1px solid var(--ink);
+}
+
+.title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(3rem, 11vw, 5.75rem);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    margin: calc(var(--space) * 3) 0 calc(var(--space) * 2.5);
+}
+
+.standfirst {
+    max-width: 46ch;
+    font-size: 1.02rem;
+    color: var(--ink);
+    padding-bottom: calc(var(--space) * 4);
+    border-bottom: 3px solid var(--ink);
+}
+
+/* ---------- Blocks ---------- */
+.block { padding-top: calc(var(--space) * 4); }
+
+.block-head,
+.prep-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-bottom: var(--space);
+    margin-bottom: calc(var(--space) * 3);
+    border-bottom: 1px solid var(--rule);
+}
+
+/* ---------- Drop zone ---------- */
+.drop-zone {
+    border: 1px dashed var(--ink);
+    padding: calc(var(--space) * 7) calc(var(--space) * 3);
+    text-align: center;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.drop-zone:hover,
+.drop-zone.dragover {
+    background: #f4f4f0;
+}
+
+.drop-zone:focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 3px;
+}
+
+.drop-mark {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 2.5rem;
+    line-height: 1;
+    margin-bottom: calc(var(--space) * 2);
+}
+
+.drop-line { font-size: 1.05rem; }
+
+.drop-meta {
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-top: var(--space);
+}
+
+/* ---------- Preview ---------- */
+.preview-container { display: flex; flex-direction: column; gap: calc(var(--space) * 3); }
+
+.preview-frame {
+    position: relative;
+    border: 1px solid var(--ink);
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #f4f4f0;
+}
+
+#image-preview {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(0.08) contrast(1.02);
+}
+
+.clear-btn {
+    position: absolute;
+    top: 0; right: 0;
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    padding: calc(var(--space) * 1) calc(var(--space) * 1.5);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+}
+.clear-btn:hover { background: var(--red); }
+
+/* ---------- Buttons ---------- */
+.btn-solid,
+.btn-ghost {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    letter-spacing: 0.04em;
+    padding: calc(var(--space) * 2.25) calc(var(--space) * 3);
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.btn-solid {
+    background: var(--ink);
+    color: var(--paper);
+    border: 1px solid var(--ink);
+}
+.btn-solid:hover { background: var(--red); border-color: var(--red); }
+.btn-solid:disabled { opacity: 0.4; cursor: wait; }
+
+.btn-ghost {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--ink);
+    margin-top: calc(var(--space) * 5);
+}
+.btn-ghost:hover { background: var(--ink); color: var(--paper); }
+
+.btn-solid:focus-visible,
+.btn-ghost:focus-visible,
+.clear-btn:focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 2px;
+}
+
+/* ---------- Loading ---------- */
+.loading-state {
+    padding: calc(var(--space) * 5) 0;
+    font-size: 0.95rem;
+    color: var(--gray);
+    border-bottom: 1px solid var(--rule);
+}
+.dots::after {
+    content: '';
+    animation: dots 1.4s steps(4, end) infinite;
+}
+@keyframes dots {
+    0% { content: ''; } 25% { content: ' .'; }
+    50% { content: ' . .'; } 75% { content: ' . . .'; }
+}
+
+/* ---------- Result: variety ---------- */
+.field-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--gray);
+    margin-bottom: var(--space);
+}
+
+.variety {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2.75rem, 10vw, 5rem);
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    padding-bottom: calc(var(--space) * 4);
+    border-bottom: 3px solid var(--ink);
+}
+
+/* ---------- Specimen record (field rows w/ leaders) ---------- */
+.record { margin-top: calc(var(--space) * 1); }
+
+.record-row {
+    display: grid;
+    grid-template-columns: minmax(9rem, 12rem) 1fr;
+    gap: calc(var(--space) * 2);
+    align-items: baseline;
+    padding: calc(var(--space) * 2.25) 0;
+    border-bottom: 1px solid var(--rule);
+}
+
+.record-row dt {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--gray);
+}
+
+.record-row dd { min-width: 0; }
+
+.record-value {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.35rem;
+    letter-spacing: -0.01em;
+}
+.record-value.accent { color: var(--red); }
+
+.tag {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border: 1px solid var(--ink);
+    padding: calc(var(--space) * 0.5) var(--space);
+    display: inline-block;
+}
+.tag.model { background: var(--ink); color: var(--paper); }
+
+/* ---------- Flat tick-marked meter ---------- */
+.meter {
+    position: relative;
+    height: 10px;
+    margin-top: calc(var(--space) * 1.5);
+    border: 1px solid var(--ink);
+    background:
+        repeating-linear-gradient(
+            to right,
+            transparent 0,
+            transparent calc(10% - 1px),
+            var(--rule) calc(10% - 1px),
+            var(--rule) 10%
+        );
+}
+.meter-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--ink);
+    transition: width 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ---------- Advice ---------- */
+.advice {
+    margin-top: calc(var(--space) * 3);
+    padding-left: calc(var(--space) * 2.5);
+    border-left: 3px solid var(--red);
+    font-size: 0.95rem;
+    color: var(--ink);
+    max-width: 54ch;
+}
+.advice:empty { display: none; }
+
+/* ---------- Preparations list ---------- */
+.prep-head { margin-top: calc(var(--space) * 6); }
+
+.dishes { list-style: none; counter-reset: dish; }
+
+.dishes li {
+    counter-increment: dish;
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    gap: calc(var(--space) * 2);
+    padding: calc(var(--space) * 2.5) 0;
+    border-bottom: 1px solid var(--rule);
+}
+.dishes li::before {
+    content: counter(dish, decimal-leading-zero);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--red);
+    padding-top: 0.2rem;
+}
+.dish-name {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-bottom: 0.25rem;
+}
+.dish-note { font-size: 0.9rem; color: var(--gray); max-width: 52ch; }
+
+/* ---------- Colophon ---------- */
+.colophon {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space);
+    margin-top: calc(var(--space) * 8);
+    padding-top: calc(var(--space) * 1.5);
+    border-top: 1px solid var(--ink);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--gray);
+}
+
+/* ---------- Utility ---------- */
+.hidden { display: none !important; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 560px) {
+    .record-row { grid-template-columns: 1fr; gap: var(--space); }
+    .record-row dt { order: -1; }
+    .colophon { flex-direction: column; }
+    .dishes li { grid-template-columns: 2rem 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+}

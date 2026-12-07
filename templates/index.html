@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rice Classifier — Visual Identification Instrument</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800;900&family=Space+Mono:wght@400;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="sheet">
+
+        <!-- Masthead -->
+        <header class="masthead">
+            <h1 class="title">Rice<br>Classifier</h1>
+            <p class="standfirst">A visual identification instrument. Upload a photograph of a rice
+                grain and the model returns its variety, an estimated quality grade, and preparations
+                suited to it.</p>
+        </header>
+
+        <!-- Input -->
+        <section class="block" id="input-block">
+            <div class="block-head">
+                <span class="mono eyebrow">§ 01</span>
+                <span class="mono eyebrow">Specimen input</span>
+            </div>
+
+            <div id="drop-zone" class="drop-zone" tabindex="0" role="button"
+                 aria-label="Upload a rice image">
+                <span class="drop-mark">+</span>
+                <p class="drop-line">Drop an image here, or click to select a file</p>
+                <p class="mono drop-meta">JPG · JPEG · PNG</p>
+                <input type="file" id="file-input" accept="image/png, image/jpeg, image/jpg" hidden>
+            </div>
+
+            <div id="preview-container" class="preview-container hidden">
+                <div class="preview-frame">
+                    <img id="image-preview" src="#" alt="Selected specimen">
+                    <button id="clear-btn" class="clear-btn mono" title="Remove image">Remove ✕</button>
+                </div>
+                <button id="predict-btn" class="btn-solid">Classify specimen →</button>
+            </div>
+        </section>
+
+        <!-- Loading -->
+        <section id="loading-state" class="loading-state hidden">
+            <span class="mono">Reading grain structure</span><span class="dots" aria-hidden="true"></span>
+        </section>
+
+        <!-- Result -->
+        <section id="result-section" class="block result-block hidden">
+            <div class="block-head">
+                <span class="mono eyebrow">§ 02</span>
+                <span class="mono eyebrow">Classification result</span>
+            </div>
+
+            <p class="mono field-label">Identified variety</p>
+            <h2 id="res-variety" class="variety">—</h2>
+
+            <!-- Specimen record -->
+            <dl class="record">
+                <div class="record-row">
+                    <dt class="mono">Confidence</dt>
+                    <dd>
+                        <span id="res-confidence" class="record-value accent">0.0%</span>
+                        <div class="meter" aria-hidden="true"><div id="confidence-bar" class="meter-fill"></div></div>
+                    </dd>
+                </div>
+                <div class="record-row">
+                    <dt class="mono">Quality grade</dt>
+                    <dd><span id="quality-grade" class="record-value">—</span></dd>
+                </div>
+                <div class="record-row">
+                    <dt class="mono">Grade score</dt>
+                    <dd>
+                        <span id="quality-score" class="record-value">0.0%</span>
+                        <div class="meter" aria-hidden="true"><div id="quality-bar" class="meter-fill"></div></div>
+                    </dd>
+                </div>
+            </dl>
+
+            <p id="quality-advice" class="advice"></p>
+
+            <!-- Preparations -->
+            <div class="prep-head">
+                <span class="mono eyebrow">§ 03</span>
+                <span class="mono eyebrow">Suggested preparations</span>
+            </div>
+            <ol id="dishes-list" class="dishes"></ol>
+
+            <button id="reset-btn" class="btn-ghost">Classify another →</button>
+        </section>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

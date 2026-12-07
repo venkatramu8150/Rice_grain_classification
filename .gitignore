@@ -1,0 +1,19 @@
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Datasets (too large for GitHub)
+Rice_Image_Dataset/
+Rice_Quality_Dataset/
+
+# OS / IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
